@@ -1,0 +1,12 @@
+[submodule "third_party/weston-embedded/uC-OS2"]
+	path = third_party/weston-embedded/uC-OS2
+	url = https://github.com/weston-embedded/uC-OS2
+[submodule "third_party/weston-embedded/uC-FS"]
+	path = third_party/weston-embedded/uC-FS
+	url = https://github.com/weston-embedded/uC-FS
+[submodule "third_party/weston-embedded/uC-CPU"]
+	path = third_party/weston-embedded/uC-CPU
+	url = https://github.com/weston-embedded/uC-CPU
+[submodule "third_party/weston-embedded/uC-LIB"]
+	path = third_party/weston-embedded/uC-LIB
+	url = https://github.com/weston-embedded/uC-LIB
