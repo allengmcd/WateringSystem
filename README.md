@@ -1,0 +1,1 @@
+This code is for a watering system that makes use of the Tiva C Series TM4C123G with the RTOS uC/OS-ii. I use cmake to compile the project with the arm-none-eabi-gcc. The plan is to trigger some solonoids and to also gather sensor data and then send everything to an esp32 that can then send the telemetry or command to a user (or back to the Tiva board).
