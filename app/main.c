@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <string.h>  
 
-#define PART_TM4C123GH6PM
+#define TM4C123GH6PM
 
 static  OS_STK       AppTaskStartStk[APP_CFG_TASK_START_STK_SIZE];
 static  OS_STK       Task1Stk[APP_CFG_TASK_START_STK_SIZE];

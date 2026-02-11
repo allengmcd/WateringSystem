@@ -13,11 +13,12 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 # Set the paths for the source, include, and third-party directories
 set(APP_DIR ${CMAKE_SOURCE_DIR}/app)
 set(CFG_DIR ${CMAKE_SOURCE_DIR}/cfg)
-set(STARTUP_DIR ${CMAKE_SOURCE_DIR}/platform)
+set(STARTUP_DIR ${CMAKE_SOURCE_DIR}/platform/Device/Source/GNU)
 set(CMSIS_DIR ${CMAKE_SOURCE_DIR}/platform/CMSIS/Core)
 set(TIVA_DIR ${CMAKE_SOURCE_DIR}/platform/TI)
-set(UCOS_DIR ${CMAKE_SOURCE_DIR}/third_party/Micrium)
-set(UCOS_SRC_DIR ${UCOS_DIR}/uC-OS2)
+set(DEVICE_DIR ${CMAKE_SOURCE_DIR}/platform/Device)
+set(UCOS_DIR ${CMAKE_SOURCE_DIR}/third_party/weston-embedded)
+set(UCOS_OS_DIR ${UCOS_DIR}/uC-OS2)
 set(UCOS_CPU_DIR ${UCOS_DIR}/uC-CPU)
 set(UCOS_LIB_DIR ${UCOS_DIR}/uC-LIB)
 
@@ -31,6 +32,7 @@ include_directories(
 # add startup file
 file(GLOB STARTUP_FILES
     "${STARTUP_DIR}/tm4c123_startup_gcc.c"
+    "${DEVICE_DIR}/Source/system_TM4C123.c"
 )
 
 
@@ -43,26 +45,18 @@ file(GLOB SRC_FILES
 
 # define the uC-OS2 source files
 file(GLOB_RECURSE  UCOS_SOURCES
-    "${UCOS_DIR}/*os_dbg.c"
-    "${UCOS_DIR}/*os_core.c"
-    "${UCOS_DIR}/*os_flag.c"
-    "${UCOS_DIR}/*os_mbox.c"
-    "${UCOS_DIR}/*os_mem.c"
-    "${UCOS_DIR}/*os_mutex.c"
-    "${UCOS_DIR}/*os_q.c"
-    "${UCOS_DIR}/*os_sem.c"
-    "${UCOS_DIR}/*os_task.c"
-    "${UCOS_DIR}/*os_time.c"
-    "${UCOS_DIR}/*os_tmr.c"
-    "${UCOS_DIR}/*os_cpu_c.c"
-    "${UCOS_DIR}/*cpu_c.c"
-    "${UCOS_DIR}/*cpu_core.c"
-    "${UCOS_DIR}/*lib_ascii.c"
-    "${UCOS_DIR}/*lib_math.c"
-    "${UCOS_DIR}/*lib_mem.c"
-    "${UCOS_DIR}/*lib_str.c"
-    "${UCOS_DIR}/*os_cpu_a.S"
-    "${UCOS_DIR}/*cpu_a.S"
+    "${UCOS_CPU_DIR}/ARM-Cortex-M/ARMv7-M/cpu_c.c"
+    "${UCOS_CPU_DIR}/ARM-Cortex-M/ARMv7-M/GNU/cpu_a.S"
+    "${UCOS_CPU_DIR}/cpu_core.c"
+    "${UCOS_LIB_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU/lib_mem_a.S"
+    "${UCOS_LIB_DIR}/lib_ascii.c"
+    "${UCOS_LIB_DIR}/lib_math.c"
+    "${UCOS_LIB_DIR}/lib_mem.c"
+    "${UCOS_LIB_DIR}/lib_str.c"
+    "${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M/os_cpu_c.c"
+    "${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU/os_cpu_a.S"
+    "${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU/os_dbg.c"
+    "${UCOS_OS_DIR}/Source/ucos_ii.c"
 )
 
 
@@ -83,16 +77,17 @@ add_executable(${PROJECT_NAME}.elf ${STARTUP_FILES} ${SRC_FILES} ${UCOS_SOURCES}
 target_include_directories(${PROJECT_NAME}.elf PRIVATE
     ${CFG_DIR}
     ${STARTUP_DIR}
+    ${DEVICE_DIR}/Include/TM4C123
     ${CMSIS_DIR}/Include
     ${TIVA_DIR}
     ${TIVA_DIR}/inc
-    ${UCOS_SRC_DIR}/Ports/ARM-Cortex-M/ARMv7-M
-    ${UCOS_SRC_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU
-    ${UCOS_SRC_DIR}/Source
     ${UCOS_CPU_DIR}
     ${UCOS_CPU_DIR}/ARM-Cortex-M/ARMv7-M/GNU
     ${UCOS_LIB_DIR}
     ${UCOS_LIB_DIR}/Ports/ARM-Cortex-M4/GNU
+    ${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M
+    ${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU
+    ${UCOS_OS_DIR}/Source
 )
 
 # Print size of the binary
