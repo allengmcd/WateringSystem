@@ -1,4 +1,6 @@
 .cache/*
+.vscode/*
 out/*
 CMakeFiles/*
 build/*
+Makefile

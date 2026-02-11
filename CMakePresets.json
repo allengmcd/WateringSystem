@@ -11,6 +11,7 @@
       "displayName": "ARM GCC Toolchain (Windows)",
       "generator": "Ninja",
       "description": "Cross-compile with arm-none-eabi-gcc on Windows",
+      "binaryDir": "${sourceDir}/build/arm-gcc-windows",
       "toolchainFile": "cmake/arm-gcc-toolchain-windows.cmake",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
     },
@@ -19,8 +20,19 @@
       "displayName": "ARM GCC Toolchain (Linux)",
       "generator": "Ninja",
       "description": "Cross-compile with arm-none-eabi-gcc on Linux",
+      "binaryDir": "${sourceDir}/build/arm-gcc-linux",
       "toolchainFile": "cmake/arm-gcc-toolchain-linux.cmake",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "arm-gcc-windows",
+      "configurePreset": "arm-gcc-windows"
+    },
+    {
+      "name": "arm-gcc-linux",
+      "configurePreset": "arm-gcc-linux"
     }
   ]
 }
