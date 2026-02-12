@@ -46,15 +46,15 @@ file(GLOB SRC_FILES
 # define the uC-OS2 source files
 file(GLOB_RECURSE  UCOS_SOURCES
     "${UCOS_CPU_DIR}/ARM-Cortex-M/ARMv7-M/cpu_c.c"
-    "${UCOS_CPU_DIR}/ARM-Cortex-M/ARMv7-M/GNU/cpu_a.S"
+    "${UCOS_CPU_DIR}/ARM-Cortex-M/ARMv7-M/GNU/cpu_a.s"
     "${UCOS_CPU_DIR}/cpu_core.c"
-    "${UCOS_LIB_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU/lib_mem_a.S"
+    "${UCOS_LIB_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU/lib_mem_a.s"
     "${UCOS_LIB_DIR}/lib_ascii.c"
     "${UCOS_LIB_DIR}/lib_math.c"
     "${UCOS_LIB_DIR}/lib_mem.c"
     "${UCOS_LIB_DIR}/lib_str.c"
     "${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M/os_cpu_c.c"
-    "${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU/os_cpu_a.S"
+    "${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU/os_cpu_a.s"
     "${UCOS_OS_DIR}/Ports/ARM-Cortex-M/ARMv7-M/GNU/os_dbg.c"
     "${UCOS_OS_DIR}/Source/ucos_ii.c"
 )
